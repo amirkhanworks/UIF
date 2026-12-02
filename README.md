@@ -5,7 +5,7 @@ A minimal one-page site for United India Fabrics, Malegaon: powerloom manufactur
 - `index.html`: page markup (6 sections)
 - `css/styles.css`: styles (brand blue `#1D5BA8`, Josefin Sans + Nunito Sans + Noto Nastaliq Urdu)
 - `js/main.js`: EN / اردو toggle (RTL) and WhatsApp links with pre-typed greetings
-- `assets/`: logo, silk artwork, favicon
+- `assets/`: logo, silk artwork, favicon, social share image (`og-image.jpg`)
 - `PROMPT.md`: the full build brief
 
 ## Hosting on GitHub Pages

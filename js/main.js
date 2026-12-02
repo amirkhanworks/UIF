@@ -72,7 +72,20 @@
     return "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(GREETING[lang]);
   }
 
+  // The full Urdu font is large, so load it only when Urdu is used.
+  function loadUrduFont() {
+    if (document.getElementById("urdu-font")) return;
+    var subset = document.getElementById("urdu-font-subset");
+    if (subset) subset.remove();
+    var l = document.createElement("link");
+    l.id = "urdu-font";
+    l.rel = "stylesheet";
+    l.href = "https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600&display=swap";
+    document.head.appendChild(l);
+  }
+
   function apply(lang) {
+    if (lang === "ur") loadUrduFont();
     var dict = lang === "ur" ? UR : EN;
     nodes.forEach(function (el) {
       var k = el.getAttribute("data-i18n");

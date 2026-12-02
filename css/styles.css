@@ -7,8 +7,8 @@
   --sky-soft: #F1F6FC;
   --ink: #13233F;
   --muted: #4A5B78;
-  --green: #1C8A4F;
-  --green-dark: #156E3E;
+  --green: #177C47;      /* WhatsApp green, darkened from #1C8A4F to meet WCAG AA (5.2:1) */
+  --green-dark: #11633A;
   --white: #fff;
   --radius: 14px;
   --head: "Josefin Sans", system-ui, sans-serif;
@@ -38,8 +38,11 @@ p { margin: 0 0 1em; }
 .wrap { width: min(1120px, 100% - 32px); margin-inline: auto; }
 .ico { width: 22px; height: 22px; flex: none; }
 .ltr { direction: ltr; unicode-bidi: isolate; }
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+address { font-style: normal; }
 
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+.contact :focus-visible, .footer :focus-visible { outline-color: #fff; }
 .skip { position: fixed; inset-inline-start: 8px; top: 8px; background: var(--blue); color: #fff; padding: 10px 14px; z-index: 100; border-radius: 8px; transform: translateY(-200%); }
 .skip:focus { transform: none; }
 
@@ -69,7 +72,6 @@ p { margin: 0 0 1em; }
 }
 .topbar__inner { display: flex; align-items: center; gap: 1.5rem; min-height: 64px; }
 .brand { display: flex; align-items: center; gap: .6rem; min-height: 44px; text-decoration: none; font: 700 .95rem/1 var(--head); letter-spacing: .12em; color: var(--blue); margin-inline-end: auto; }
-.brand img { width: 52px; height: auto; }
 .nav { display: flex; gap: .3rem; }
 .nav a { text-decoration: none; font-weight: 600; padding: .7rem .8rem; border-radius: 8px; color: var(--ink); }
 .nav a:hover { color: var(--blue); background: var(--sky-soft); }
@@ -135,7 +137,7 @@ html[dir="rtl"] .steps li:not(:last-child)::after { content: "←"; }
 .steps .num { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: var(--sky); color: var(--blue); font-family: var(--head); }
 .steps .is-ours { background: var(--blue); border-color: var(--blue); color: #fff; }
 .steps .is-ours .num { background: #fff; }
-.steps em { font-style: normal; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; background: rgba(255,255,255,.2); padding: .2rem .6rem; border-radius: 999px; }
+.steps em { font-style: normal; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; background: var(--blue-dark); color: #fff; padding: .25rem .65rem; border-radius: 999px; white-space: nowrap; }
 
 /* 5. Fabrics */
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2rem; }
@@ -181,7 +183,7 @@ html[dir="rtl"] .steps li:not(:last-child)::after { content: "←"; }
 .contact .lead { color: #DCE8F8; margin-bottom: 1.6rem; }
 .contact__inner { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; }
 .rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem; }
-.rows li { display: flex; gap: .9rem; align-items: flex-start; }
+.rows li { display: flex; gap: .9rem; align-items: flex-start; min-height: 44px; }
 .rows .ico { margin-top: 3px; color: var(--sky); }
 .rows a { color: #fff; text-underline-offset: 3px; display: inline-block; min-height: 44px; line-height: 1.6; }
 .rows a[href^="mailto"] { word-break: break-all; }
@@ -204,7 +206,8 @@ html[dir="rtl"] .steps li:not(:last-child)::after { content: "←"; }
 .fab .ico { width: 30px; height: 30px; }
 
 /* Urdu */
-html[lang="ur"] body { font-family: var(--urdu); line-height: 2.1; font-size: 16px; }
+html[lang="ur"] body { font-family: var(--urdu); line-height: 2.1; font-size: 18px; }
+html[lang="ur"] .lead { font-size: 1.1rem; }
 html[lang="ur"] h1, html[lang="ur"] h2, html[lang="ur"] h3,
 html[lang="ur"] .eyebrow, html[lang="ur"] .btn, html[lang="ur"] .nav a { font-family: var(--urdu); letter-spacing: 0; line-height: 1.9; }
 html[lang="ur"] .eyebrow { text-transform: none; }
@@ -226,7 +229,6 @@ html[dir="rtl"] .fab { right: auto; left: 16px; }
   .brand span { font-size: .8rem; letter-spacing: .08em; }
   .fab { display: grid; }
   .hero__silk { width: 46vw; opacity: .75; }
-  .brand img { width: 44px; }
   .footer { padding-bottom: 90px; }
 }
 
