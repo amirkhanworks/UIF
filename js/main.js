@@ -104,6 +104,15 @@
   try { saved = localStorage.getItem("uif-lang") === "ur" ? "ur" : "en"; } catch (e) {}
   apply(saved);
 
+  // Hide the floating WhatsApp button while the hero's WhatsApp button is visible
+  var fabBtn = document.querySelector(".fab");
+  var heroCta = document.querySelector(".hero .btn--wa");
+  if (fabBtn && heroCta && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      fabBtn.classList.toggle("is-hidden", entries[0].isIntersecting);
+    }).observe(heroCta);
+  }
+
   document.getElementById("langToggle").addEventListener("click", function () {
     var next = root.lang === "ur" ? "en" : "ur";
     apply(next);

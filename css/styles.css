@@ -96,7 +96,7 @@ html[lang="ur"] .lang [data-lang="ur"] { background: var(--blue); color: #fff; }
 .hero__silk--br { bottom: 0; right: 0; -webkit-mask-image: radial-gradient(farthest-corner at 100% 100%, #000 35%, transparent 72%); mask-image: radial-gradient(farthest-corner at 100% 100%, #000 35%, transparent 72%); }
 .hero__inner { position: relative; display: flex; flex-direction: column; align-items: center; }
 .hero__logo {
-  width: min(380px, 78vw); margin-bottom: 1.6rem;
+  width: min(380px, 78vw, 40vh); margin-bottom: 1.6rem;
   animation: fadeIn 1s ease-out both;
 }
 .hero h1 { color: var(--blue-dark); }
@@ -202,7 +202,10 @@ html[dir="rtl"] .steps li:not(:last-child)::after { content: "←"; }
   display: none; position: fixed; right: 16px; bottom: 16px; z-index: 60;
   width: 58px; height: 58px; border-radius: 50%; background: var(--green); color: #fff;
   place-items: center; box-shadow: 0 6px 20px rgba(0,0,0,.22);
+  transition: opacity .25s, transform .25s;
 }
+/* hidden while the hero's own WhatsApp button is on screen */
+.fab.is-hidden { opacity: 0; transform: scale(.8); pointer-events: none; visibility: hidden; }
 .fab .ico { width: 30px; height: 30px; }
 
 /* Urdu */
@@ -217,22 +220,37 @@ html[dir="rtl"] .fab { right: auto; left: 16px; }
 
 /* Responsive */
 @media (max-width: 820px) {
-  .about, .contact__inner, .cards, .reasons { grid-template-columns: 1fr; }
+  .about, .contact__inner { grid-template-columns: 1fr; }
+  .facts { grid-template-columns: repeat(3, 1fr); }
+  .cards, .reasons { gap: 1rem; }
   .steps { grid-template-columns: 1fr; gap: 1.6rem; }
   .steps li { flex-direction: row; justify-content: flex-start; text-align: start; padding: 1rem 1.2rem; }
   .steps li:not(:last-child)::after,
   html[dir="rtl"] .steps li:not(:last-child)::after { content: "↓"; inset-inline-end: auto; left: 50%; top: auto; bottom: -1.55rem; transform: translateX(-50%); }
   .steps em { margin-inline-start: auto; }
 }
+@media (max-width: 640px) {
+  .cards, .reasons, .facts { grid-template-columns: 1fr; }
+}
 @media (max-width: 760px) {
   .nav { display: none; }
   .brand span { font-size: .8rem; letter-spacing: .08em; }
   .fab { display: grid; }
-  .hero__silk { width: 46vw; opacity: .75; }
+  .hero__silk { width: min(34vw, 210px); opacity: .8; }
   .footer { padding-bottom: 90px; }
+}
+
+/* short screens: phones in landscape, iPhone SE */
+@media (max-height: 600px) {
+  .hero { padding: 1.5rem 0 2rem; }
+  .hero__logo { margin-bottom: 1rem; }
+  .hero h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); }
+  .hero .lead { font-size: 1rem; margin-bottom: 1.2rem; }
+  .hero__silk { width: min(20vw, 170px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .hero__logo { animation: none; }
+  .fab { transition: none; }
 }
