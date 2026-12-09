@@ -2,9 +2,11 @@ import React from 'react';
 import {Composition} from 'remotion';
 import {Whiteout} from './styles/Whiteout';
 import {TitleCard} from './styles/TitleCard';
+import {Hiring, HIRING_DURATION} from './reels/Hiring';
 
 export const RemotionRoot: React.FC = () => (
   <>
+    <Composition id="Hiring" component={Hiring} durationInFrames={HIRING_DURATION} fps={30} width={1080} height={1920} />
     <Composition
       id="TitleCard"
       component={TitleCard}
