@@ -1,9 +1,18 @@
 import React from 'react';
 import {Composition} from 'remotion';
 import {Whiteout} from './styles/Whiteout';
+import {TitleCard} from './styles/TitleCard';
 
 export const RemotionRoot: React.FC = () => (
   <>
+    <Composition
+      id="TitleCard"
+      component={TitleCard}
+      durationInFrames={300}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
     <Composition
       id="Whiteout"
       component={Whiteout}
